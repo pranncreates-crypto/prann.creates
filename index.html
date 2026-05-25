@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prann.creates | High-End Thumbnail Designer & Digital Artist</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons Development Script -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#000000',
+                        darkCard: '#0B0A0F',
+                        neonPurple: '#A855F7',
+                        vibrantMagenta: '#D946EF',
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(168, 85, 247, 0.15)',
+                        'neon-thick': '0 0 35px rgba(168, 85, 247, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Filter smooth transition handling */
+        .portfolio-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item.hidden-card {
+            opacity: 0;
+            transform: scale(0.9) translateY(10px);
+            position: absolute;
+            width: 0;
+            height: 0;
+            padding: 0;
+            margin: 0;
+            border: none;
+            overflow: hidden;
+        }
+
+        /* INFINITE CAROUSEL SLIDER ANIMATION */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - 12px)); }
+        }
+        .slider-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 30s linear infinite;
+        }
+        .slider-container:hover .slider-track {
+            animation-play-state: paused;
+        }
+
+        /* Backdrop Blur Effects */
+        .modal-backdrop {
+            backdrop-filter: blur(0px);
+            transition: backdrop-filter 0.3s ease, opacity 0.3s ease;
+        }
+        .modal-active .modal-backdrop {
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-darkBg text-white selection:bg-neonPurple/30 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-darkBg/80 backdrop-blur-md border-b border-white/5 px-6 py-4 md:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="text-xl font-extrabold tracking-wider text-white hover:text-neonPurple transition-colors">
+                Prann<span class="text-neonPurple">.creates</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-400">
+                <a href="#work" class="hover:text-white transition-colors">Work</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+            <div>
+                <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-full bg-gradient-to-r from-neonPurple to-vibrantMagenta text-white hover:opacity-90 shadow-neon transition-all hover:scale-105 transform duration-200">
+                    + Hire Me
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 md:pt-40 overflow-hidden border-b border-white/5">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-neonPurple/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 left-1/3 w-[300px] h-[300px] bg-vibrantMagenta/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neonPurple/10 border border-neonPurple/20 text-xs font-semibold tracking-wide text-purple-300 mb-6 uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+                Available for new projects
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
+                Clickable. <span class="bg-clip-text text-transparent bg-gradient-to-r from-neonPurple to-vibrantMagenta drop-shadow-[0_0_30px_rgba(168,85,247,0.5)]">Cinematic.</span> Unforgettable.
+            </h1>
+
+            <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                I design high-converting thumbnails for the world's biggest creators. Elevate your CTR, tell a better story, and dominate the algorithm.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 font-bold rounded-xl bg-neonPurple text-white hover:bg-opacity-90 shadow-neon transition-all duration-200">
+                    View My Work
+                </a>
+                <a href="#showreel" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 font-bold rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 transition-all duration-200">
+                    <i data-lucide="play" class="w-4 h-4 fill-white"></i> Showreel
+                </a>
+            </div>
+        </div>
+
+        <!-- RESTORED HERO CAROUSEL SLIDER TO 100% SCREEN EDGE BOUNDS -->
+        <div class="slider-container relative w-full overflow-hidden pb-8 cursor-pointer z-10">
+            <div id="dynamic-slider-track" class="slider-track flex gap-6 px-3">
+                <!-- Data elements dynamically load here -->
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-darkBg to-transparent pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- SELECTED WORKS SECTION -->
+    <section id="work" class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Selected Works</h2>
+                <div class="h-1 w-12 bg-neonPurple rounded-full mt-3"></div>
+            </div>
+            
+            <div id="filter-menu" class="flex flex-wrap gap-2.5">
+                <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all bg-neonPurple text-white shadow-neon">All Work</button>
+                <button data-filter="gaming" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all bg-darkCard border border-white/10 text-gray-400 hover:text-white hover:border-white/20">Gaming</button>
+                <button data-filter="irl" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all bg-darkCard border border-white/10 text-gray-400 hover:text-white hover:border-white/20">IRL</button>
+                <button data-filter="finance" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all bg-darkCard border border-white/10 text-gray-400 hover:text-white hover:border-white/20">Finance</button>
+                <button data-filter="valorant" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all bg-darkCard border border-white/10 text-gray-400 hover:text-white hover:border-white/20">Valorant</button>
+            </div>
+        </div>
+
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 min-h-[300px]">
+            <!-- Dynamic elements loaded via JavaScript without metadata descriptions -->
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 border-t border-white/5 bg-gradient-to-b from-black to-darkCard relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 w-[400px] h-[400px] bg-vibrantMagenta/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+            <div class="lg:col-span-5 relative group order-2 lg:order-1">
+                <div class="absolute inset-0 bg-neonPurple/20 rounded-2xl blur-2xl transform scale-95 opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-darkCard border border-white/10 p-4 rounded-2xl overflow-hidden shadow-neon-thick">
+                    <div class="aspect-[4/5] rounded-xl bg-zinc-900 overflow-hidden relative">
+                        <img src="https://media.discordapp.net/attachments/1466010734680084578/1508509666232107028/1000003773.jpg.jpeg?ex=6a15cc9b&is=6a147b1b&hm=2f61210282011048691bf9ff8ab9f76508dc58f7d9f84de36c96db278e6cf8ce&=&format=webp&width=453&height=805" alt="Creator Portrait" class="w-full h-full object-cover grayscale contrast-125 opacity-90 transition-all duration-500 group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkCard via-transparent to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 order-1 lg:order-2">
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-6">Behind the Canvas</h2>
+                <div class="space-y-4 text-gray-400 text-base md:text-lg leading-relaxed">
+                    <p>With over 2 years of hands-on industry expertise, I have obsessed over what makes people stop scrolling. I specialize in turning complex video narratives into single, hyper-focused frames that drive clicks and skyrocket Click-Through Rates (CTR).</p>
+                    <p>My production pipeline bridges advanced multi-layer digital compositing, Custom 3D assets rendering, and strict color theory systems. Every piece is precision-engineered around storytelling principles, psychological focal cues, and modern high-contrast lighting frameworks designed to dominate hyper-competitive feeds.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mt-10">
+                    <div class="p-6 rounded-xl bg-black/40 border border-white/5 backdrop-blur-sm">
+                        <p class="text-3xl md:text-4xl font-extrabold text-neonPurple tracking-tight">50K+</p>
+                        <p class="text-xs uppercase font-bold tracking-wider text-gray-400 mt-1">Views Generated</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-black/40 border border-white/5 backdrop-blur-sm">
+                        <p class="text-3xl md:text-4xl font-extrabold text-vibrantMagenta tracking-tight">15+</p>
+                        <p class="text-xs uppercase font-bold tracking-wider text-gray-400 mt-1">Creator Partners</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL & REVIEWS SECTION -->
+    <section id="reviews" class="py-24 max-w-7xl mx-auto px-6 md:px-12 border-t border-white/5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Client Feedback</h2>
+                    <div class="h-1 w-12 bg-vibrantMagenta rounded-full mt-3"></div>
+                </div>
+                <button id="open-review-modal" class="w-fit inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-darkCard border border-white/10 hover:border-neonPurple/40 text-purple-300 rounded-xl transition-all shadow-sm">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add a Review
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-2.5">
+                <div class="flex text-amber-400">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                </div>
+                <span class="text-lg font-bold text-white"><span id="average-rating-num">5.0</span> <span class="text-gray-500 font-medium text-sm">(<span id="review-count-num">0</span> reviews)</span></span>
+            </div>
+        </div>
+
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+            <!-- Loaded Dynamically via LocalStorage -->
+        </div>
+
+        <!-- CONTACT BOX SECTION -->
+        <div id="contact" class="relative rounded-3xl p-8 md:p-16 bg-gradient-to-br from-darkCard to-black border border-white/10 text-center shadow-neon-thick overflow-hidden">
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[350px] h-[150px] bg-neonPurple/20 rounded-full blur-[60px] pointer-events-none"></div>
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4">Ready to level up?</h3>
+                <p class="text-gray-400 text-sm sm:text-base md:text-lg mb-10 leading-relaxed">Let's work together to create thumbnails that demand attention and drive growth.</p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="mailto:prann.creates@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-black font-bold text-sm shadow-md hover:bg-gray-100 transition-all duration-200">
+                        <i data-lucide="mail" class="w-4 h-4 text-black"></i> prann.creates@gmail.com
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=916203103785&text=Hello!%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20work%20together%20on%20some%20thumbnails." target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-transparent border border-white/10 text-white font-bold text-sm hover:bg-white/5 transition-all duration-200">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.944 0c3.174.001 6.157 1.237 8.401 3.484 2.246 2.248 3.48 5.234 3.477 8.411-.004 6.557-5.342 11.905-11.89 11.905-2.01-.001-3.987-.512-5.748-1.488L0 24zm6.59-4.846c1.6.95 3.197 1.449 4.747 1.45 5.256-.002 9.53-4.254 9.533-9.484.002-2.533-.981-4.915-2.772-6.709-1.79-1.793-4.171-2.78-6.713-2.782-5.255 0-9.528 4.255-9.53 9.484-.001 1.708.46 3.375 1.332 4.878l-.982 3.582 3.673-.963zm11.325-6.587c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.174.2-.298.3-.496.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER BAR -->
+        <div class="mt-24 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600 font-medium">
+            <div>© 2026 Prann.creates. All rights reserved.</div>
+            <div>
+                <button id="open-admin-btn" class="hover:text-neonPurple transition-all cursor-pointer inline-flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded-md border border-white/5 hover:border-white/10">
+                    🔒 Admin Portal
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLIC CLIENT SUBMISSION MODAL -->
+    <div id="review-modal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div id="close-modal-bg" class="absolute inset-0 bg-black/70 modal-backdrop cursor-pointer"></div>
+        <div class="relative w-full max-w-md mx-4 p-6 sm:p-8 rounded-2xl bg-darkCard border border-white/10 shadow-neon-thick backdrop-blur-md transform scale-95 transition-transform duration-300">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 class="text-xl font-bold mb-2">Write a Review</h3>
+            <p class="text-xs text-gray-400 mb-6">Your real-time feedback helps shape future dynamic thumbnail setups.</p>
+            <form id="review-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Rating</label>
+                    <div id="star-selector" class="flex gap-1.5 text-gray-600">
+                        <button type="button" data-index="1" class="star-pick"><i data-lucide="star" class="w-6 h-6 fill-transparent pointer-events-none"></i></button>
+                        <button type="button" data-index="2" class="star-pick"><i data-lucide="star" class="w-6 h-6 fill-transparent pointer-events-none"></i></button>
+                        <button type="button" data-index="3" class="star-pick"><i data-lucide="star" class="w-6 h-6 fill-transparent pointer-events-none"></i></button>
+                        <button type="button" data-index="4" class="star-pick"><i data-lucide="star" class="w-6 h-6 fill-transparent pointer-events-none"></i></button>
+                        <button type="button" data-index="5" class="star-pick"><i data-lucide="star" class="w-6 h-6 fill-transparent pointer-events-none"></i></button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Your Name</label>
+                    <input type="text" id="client-name" required placeholder="e.g., Jimmy Donaldson" class="w-full px-4 py-3 text-sm rounded-xl bg-black border border-white/10 text-white focus:outline-none focus:border-neonPurple/60">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Channel / Project Title</label>
+                    <input type="text" id="client-channel" required placeholder="e.g., Beast Gaming" class="w-full px-4 py-3 text-sm rounded-xl bg-black border border-white/10 text-white focus:outline-none focus:border-neonPurple/60">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Review Comment</label>
+                    <textarea id="client-text" required rows="3" placeholder="Tell others about your CTR boost..." class="w-full px-4 py-3 text-sm rounded-xl bg-black border border-white/10 text-white focus:outline-none focus:border-neonPurple/60 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 font-bold rounded-xl bg-neonPurple text-white shadow-neon hover:opacity-95 mt-2">Publish Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL OVERLAY MODAL -->
+    <div id="admin-modal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div id="close-admin-bg" class="absolute inset-0 bg-black/80 backdrop-blur-md cursor-pointer"></div>
+        
+        <!-- SECURE AUTHENTICATION SCREEN -->
+        <div id="admin-auth-card" class="relative w-full max-w-md mx-4 p-6 sm:p-8 rounded-2xl bg-darkCard border border-white/10 shadow-2xl block">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-neonPurple/10 border border-neonPurple/30 flex items-center justify-center mx-auto mb-3 text-neonPurple">
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold">Admin Verification</h3>
+                <p class="text-xs text-gray-500 mt-1">Please enter your specialized credentials to continue.</p>
+            </div>
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Username</label>
+                    <input type="text" id="auth-username" required class="w-full px-4 py-2.5 text-sm rounded-xl bg-black border border-white/10 text-white focus:outline-none focus:border-neonPurple">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Password</label>
+                    <input type="password" id="auth-password" required class="w-full px-4 py-2.5 text-sm rounded-xl bg-black border border-white/10 text-white focus:outline-none focus:border-neonPurple">
+                </div>
+                <div id="auth-error-msg" class="text-xs text-red-400 font-medium hidden">❌ Incorrect login parameters. Access Denied.</div>
+                <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-neonPurple to-vibrantMagenta text-white font-bold text-sm rounded-xl shadow-neon transition-transform active:scale-95">Unlock Portal</button>
+            </form>
+        </div>
+
+        <!-- MAIN DASHBOARD PANEL CONTENT SCREEN -->
+        <div id="admin-dashboard-card" class="relative w-full max-w-4xl max-h-[85vh] overflow-y-auto mx-4 p-6 sm:p-8 rounded-2xl bg-darkCard border border-white/10 shadow-2xl space-y-8 hidden">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2 text-neonPurple font-bold">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    <h3 class="text-xl text-white tracking-tight">Prann.creates Control Dashboard</h3>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="admin-logout-btn" class="text-xs px-2.5 py-1 text-gray-400 hover:text-white border border-white/10 hover:border-white/20 rounded-md transition-colors">Logout</button>
+                    <button id="close-admin-btn" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+
+            <!-- Block Section: Media Portfolio Insertion -->
+            <div>
+                <h4 class="text-sm font-bold text-gray-300 uppercase tracking-wider mb-3 text-left">Add New Thumbnail Design</h4>
+                <form id="admin-thumb-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-black/40 p-4 border border-white/5 rounded-xl">
+                    <div class="md:col-span-6">
+                        <label class="block text-[11px] font-bold text-gray-400 mb-1 text-left">Thumbnail Cover Image URL</label>
+                        <input type="url" id="adm-img-url" required placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 text-xs rounded-lg bg-black border border-white/10 text-white focus:outline-none focus:border-neonPurple">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-bold text-gray-400 mb-1 text-left">Target Placement Location</label>
+                        <select id="adm-img-category" class="w-full px-3 py-2 text-xs rounded-lg bg-black border border-white/10 text-white focus:outline-none focus:border-neonPurple">
+                            <option value="gaming">Gaming Grid Card</option>
+                            <option value="irl">IRL Grid Card</option>
+                            <option value="finance">Finance Grid Card</option>
+                            <option value="valorant">Valorant Grid Card</option>
+                            <option value="slider">Top Hero Horizontal Slider</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit" class="w-full py-2 bg-neonPurple text-white text-xs font-bold rounded-lg shadow-neon hover:bg-opacity-90">Inject Design</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Manage & Delete Thumbnails Panel -->
+            <div>
+                <h4 class="text-sm font-bold text-gray-300 uppercase tracking-wider mb-3 text-left">Manage & Delete Thumbnails</h4>
+                <div id="admin-thumbs-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-[220px] overflow-y-auto pr-2">
+                    <!-- Dynamic control elements populated here -->
+                </div>
+            </div>
+
+            <!-- Block Section: Active Database Review Manager Grid -->
+            <div>
+                <h4 class="text-sm font-bold text-gray-300 uppercase tracking-wider mb-3 text-left">Moderate / Delete Active Reviews</h4>
+                <div id="admin-reviews-list" class="space-y-2 max-h-[200px] overflow-y-auto pr-2">
+                    <!-- Loaded dynamically via loop -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOCALSTORAGE SYSTEM CONTROLLER ENGINE -->
+    <script>
+        const defaultThumbnails = [
+            { id: 1, category: 'gaming valorant', url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=600' },
+            { id: 2, category: 'irl', url: 'https://images.unsplash.com/photo-1614680376593-902f74fa0d41?auto=format&fit=crop&q=80&w=600' },
+            { id: 3, category: 'finance', url: 'https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&q=80&w=600' },
+            { id: 4, category: 'gaming', url: 'https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?auto=format&fit=crop&q=80&w=600' },
+            { id: 5, category: 'gaming', url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=600' },
+            { id: 6, category: 'irl', url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=600' }
+        ];
+
+        const defaultSliderImages = [
+            { id: 101, url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800' },
+            { id: 102, url: 'https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?auto=format&fit=crop&q=80&w=800' },
+            { id: 103, url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=800' },
+            { id: 104, url: 'https://images.unsplash.com/photo-1614680376593-902f74fa0d41?auto=format&fit=crop&q=80&w=800' },
+            { id: 105, url: 'https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&q=80&w=800' }
+        ];
+
+        const defaultReviews = [
+            { id: 1, name: 'Sarah Jenkins', channel: 'Apex Esports Vlogs', text: 'Incredible workflow asset. Our CTR skyrocketed from 4.2% to 9.8% within the first week of deploying their designs. Absolutely dynamic lighting textures.', rating: 5, date: 'May 2026' },
+            { id: 2, name: 'Alex Rivers', channel: 'Crypto Vault Media', text: 'Very nice thumbnail designer. Delivered custom 3D element renders exactly on premium deadline schedules. Highly recommended for elite level styling.', rating: 5, date: 'Apr 2026' },
+            { id: 3, name: 'Marcus Vance', channel: 'Vance Network', text: 'The atmospheric depth effects they build into gaming thumbnails is unmatched. It completely sets our streams apart in congested search views.', rating: 5, date: 'Mar 2026' }
+        ];
+
+        if (!localStorage.getItem('db_thumbnails')) { localStorage.setItem('db_thumbnails', JSON.stringify(defaultThumbnails)); }
+        if (!localStorage.getItem('db_slider')) { localStorage.setItem('db_slider', JSON.stringify(defaultSliderImages)); }
+        if (!localStorage.getItem('db_reviews')) { localStorage.setItem('db_reviews', JSON.stringify(defaultReviews)); }
+
+        let isAdminAuthenticated = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllContent();
+
+            // PUBLIC PORTFOLIO CATEGORY FILTERS
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-neonPurple', 'text-white', 'shadow-neon');
+                        btn.classList.add('bg-darkCard', 'border', 'border-white/10', 'text-gray-400');
+                    });
+                    button.classList.add('bg-neonPurple', 'text-white', 'shadow-neon');
+                    button.classList.remove('bg-darkCard', 'border', 'border-white/10', 'text-gray-400');
+
+                    const filterValue = button.getAttribute('data-filter');
+                    document.querySelectorAll('.portfolio-item').forEach(item => {
+                        const categories = item.getAttribute('data-category').split(' ');
+                        if (filterValue === 'all' || categories.includes(filterValue)) {
+                            item.classList.remove('hidden-card');
+                        } else {
+                            item.classList.add('hidden-card');
+                        }
+                    });
+                });
+            });
+
+            // USER REVIEW MODAL
+            const openReviewModal = document.getElementById('open-review-modal');
+            const reviewModal = document.getElementById('review-modal');
+            const closeReviewBg = document.getElementById('close-modal-bg');
+            const closeReviewBtn = document.getElementById('close-modal-btn');
+            const reviewForm = document.getElementById('review-form');
+            const starButtons = document.querySelectorAll('.star-pick');
+            let userRatingInput = 5;
+
+            function toggleReviewModal(open) {
+                if(open) reviewModal.classList.remove('opacity-0', 'pointer-events-none');
+                else reviewModal.classList.add('opacity-0', 'pointer-events-none');
+            }
+            openReviewModal.addEventListener('click', () => toggleReviewModal(true));
+            closeReviewBg.addEventListener('click', () => toggleReviewModal(false));
+            closeReviewBtn.addEventListener('click', () => toggleReviewModal(false));
+
+            starButtons.forEach(star => {
+                star.addEventListener('click', () => {
+                    userRatingInput = parseInt(star.getAttribute('data-index'));
+                    starButtons.forEach((s, idx) => {
+                        const icon = s.querySelector('i');
+                        if (idx < userRatingInput) {
+                            s.classList.add('text-amber-400'); s.classList.remove('text-gray-600');
+                            icon.classList.add('fill-current');
+                        } else {
+                            s.classList.remove('text-amber-400'); s.classList.add('text-gray-600');
+                            icon.classList.remove('fill-current');
+                        }
+                    });
+                });
+            });
+
+            reviewForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const reviews = JSON.parse(localStorage.getItem('db_reviews'));
+                reviews.unshift({
+                    id: Date.now(),
+                    name: document.getElementById('client-name').value,
+                    channel: document.getElementById('client-channel').value,
+                    text: document.getElementById('client-text').value,
+                    rating: userRatingInput,
+                    date: 'May 2026'
+                });
+                localStorage.setItem('db_reviews', JSON.stringify(reviews));
+                reviewForm.reset();
+                starButtons[4].click();
+                toggleReviewModal(false);
+                renderAllContent();
+            });
+
+            // ADMIN PORTAL ROUTINES
+            const openAdminBtn = document.getElementById('open-admin-btn');
+            const adminModal = document.getElementById('admin-modal');
+            const closeAdminBg = document.getElementById('close-admin-bg');
+            const closeAdminBtn = document.getElementById('close-admin-btn');
+            const adminLoginForm = document.getElementById('admin-login-form');
+            const adminAuthCard = document.getElementById('admin-auth-card');
+            const adminDashboardCard = document.getElementById('admin-dashboard-card');
+            const adminLogoutBtn = document.getElementById('admin-logout-btn');
+            const authErrorMsg = document.getElementById('auth-error-msg');
+            const adminThumbForm = document.getElementById('admin-thumb-form');
+
+            function toggleAdminModal(open) {
+                if(open) {
+                    adminModal.classList.remove('opacity-0', 'pointer-events-none');
+                    if(isAdminAuthenticated) showDashboard();
+                    else showAuth();
+                } else {
+                    adminModal.classList.add('opacity-0', 'pointer-events-none');
+                }
+            }
+
+            function showAuth() {
+                adminAuthCard.classList.remove('hidden');
+                adminDashboardCard.classList.add('hidden');
+                authErrorMsg.classList.add('hidden');
+                adminLoginForm.reset();
+            }
+
+            function showDashboard() {
+                adminAuthCard.classList.add('hidden');
+                adminDashboardCard.classList.remove('hidden');
+                populateAdminReviewsList();
+                populateAdminThumbsList();
+            }
+
+            openAdminBtn.addEventListener('click', () => toggleAdminModal(true));
+            closeAdminBg.addEventListener('click', () => toggleAdminModal(false));
+            closeAdminBtn.addEventListener('click', () => toggleAdminModal(false));
+
+            adminLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if(document.getElementById('auth-username').value.trim() === 'prann.creates' && document.getElementById('auth-password').value === 'Pranavku67890') {
+                    isAdminAuthenticated = true;
+                    showDashboard();
+                } else {
+                    authErrorMsg.classList.remove('hidden');
+                }
+            });
+
+            adminLogoutBtn.addEventListener('click', () => {
+                isAdminAuthenticated = false;
+                showAuth();
+            });
+
+            adminThumbForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const url = document.getElementById('adm-img-url').value;
+                const targetType = document.getElementById('adm-img-category').value;
+
+                if (targetType === 'slider') {
+                    const sliderImages = JSON.parse(localStorage.getItem('db_slider'));
+                    sliderImages.unshift({ id: Date.now(), url: url });
+                    localStorage.setItem('db_slider', JSON.stringify(sliderImages));
+                } else {
+                    const thumbnails = JSON.parse(localStorage.getItem('db_thumbnails'));
+                    let categoryVal = targetType;
+                    if(targetType === 'valorant') categoryVal = 'gaming valorant';
+                    
+                    thumbnails.unshift({ id: Date.now(), category: categoryVal, url: url });
+                    localStorage.setItem('db_thumbnails', JSON.stringify(thumbnails));
+                }
+
+                adminThumbForm.reset();
+                renderAllContent();
+                populateAdminThumbsList();
+                alert(`Added asset successfully!`);
+            });
+        });
+
+        // POPULATE ADMIN LIVE MANAGEMENT INTERFACES
+        function populateAdminThumbsList() {
+            const adminThumbsList = document.getElementById('admin-thumbs-list');
+            const thumbData = JSON.parse(localStorage.getItem('db_thumbnails')) || [];
+            const sliderData = JSON.parse(localStorage.getItem('db_slider')) || [];
+            
+            if(thumbData.length === 0 && sliderData.length === 0) {
+                adminThumbsList.innerHTML = `<p class="text-xs text-gray-500 italic p-2 col-span-2">No thumbnails found inside storage pools.</p>`;
+                return;
+            }
+
+            let html = '';
+            
+            sliderData.forEach((item, index) => {
+                html += `
+                    <div class="flex items-center justify-between bg-black/40 p-2 border border-white/5 rounded-xl text-[11px]">
+                        <div class="flex items-center gap-2 truncate max-w-[65%]">
+                            <img src="${item.url}" class="w-16 h-9 object-cover rounded-md border border-white/10 flex-shrink-0">
+                            <div class="truncate text-left">
+                                <span class="text-[9px] uppercase font-bold text-vibrantMagenta">Hero Slider</span>
+                            </div>
+                        </div>
+                        <button onclick="deleteThumbnailFromAdmin(${item.id}, true)" class="px-2 py-1 bg-red-950/40 hover:bg-red-800 text-red-200 border border-red-900/30 font-bold rounded-lg transition-all text-[10px]">Remove</button>
+                    </div>`;
+            });
+
+            thumbData.forEach(item => {
+                const displayCategory = item.category.includes('valorant') ? 'Gaming • Valorant' : item.category;
+                html += `
+                    <div class="flex items-center justify-between bg-black/40 p-2 border border-white/5 rounded-xl text-[11px]">
+                        <div class="flex items-center gap-2 truncate max-w-[65%]">
+                            <img src="${item.url}" class="w-16 h-9 object-cover rounded-md border border-white/10 flex-shrink-0">
+                            <div class="truncate text-left">
+                                <span class="text-[9px] uppercase font-bold text-neonPurple">${displayCategory}</span>
+                            </div>
+                        </div>
+                        <button onclick="deleteThumbnailFromAdmin(${item.id}, false)" class="px-2 py-1 bg-red-950/40 hover:bg-red-800 text-red-200 border border-red-900/30 font-bold rounded-lg transition-all text-[10px]">Remove</button>
+                    </div>`;
+            });
+
+            adminThumbsList.innerHTML = html;
+        }
+
+        function deleteThumbnailFromAdmin(id, isSlider) {
+            if(isSlider) {
+                let sliderData = JSON.parse(localStorage.getItem('db_slider')) || [];
+                sliderData = sliderData.filter(item => item.id !== id);
+                localStorage.setItem('db_slider', JSON.stringify(sliderData));
+            } else {
+                let thumbData = JSON.parse(localStorage.getItem('db_thumbnails')) || [];
+                thumbData = thumbData.filter(item => item.id !== id);
+                localStorage.setItem('db_thumbnails', JSON.stringify(thumbData));
+            }
+            populateAdminThumbsList();
+            renderAllContent();
+        }
+
+        function populateAdminReviewsList() {
+            const adminReviewsList = document.getElementById('admin-reviews-list');
+            const reviewData = JSON.parse(localStorage.getItem('db_reviews')) || [];
+            
+            if(reviewData.length === 0) {
+                adminReviewsList.innerHTML = `<p class="text-xs text-gray-500 italic p-2 text-left">No custom reviews found inside your dashboard records.</p>`;
+                return;
+            }
+
+            let html = '';
+            reviewData.forEach(item => {
+                html += `
+                    <div class="flex items-center justify-between bg-black/60 border border-white/5 p-3 rounded-lg text-xs">
+                        <div class="truncate max-w-[70vw] text-left">
+                            <span class="font-bold text-purple-300">${item.name}</span> 
+                            <span class="text-gray-500">(${item.channel})</span>: 
+                            <span class="text-gray-400 italic">"${item.text}"</span>
+                        </div>
+                        <button onclick="deleteReviewFromAdmin(${item.id})" class="ml-4 px-3 py-1 bg-red-950/60 hover:bg-red-800 text-red-200 border border-red-800/40 font-bold rounded-lg transition-colors text-[10px]">
+                            Delete
+                        </button>
+                    </div>`;
+            });
+            adminReviewsList.innerHTML = html;
+        }
+
+        function deleteReviewFromAdmin(id) {
+            let reviewData = JSON.parse(localStorage.getItem('db_reviews')) || [];
+            reviewData = reviewData.filter(item => item.id !== id);
+            localStorage.setItem('db_reviews', JSON.stringify(reviewData));
+            populateAdminReviewsList();
+            renderAllContent();
+        }
+
+        // RE-RENDER PUBLIC DOM PRESENTATION LAYOUTS
+        function renderAllContent() {
+            const sliderTrack = document.getElementById('dynamic-slider-track');
+            const sliderData = JSON.parse(localStorage.getItem('db_slider')) || [];
+            let sliderHtml = '';
+            
+            if(sliderData.length > 0) {
+                const combinedSlider = [...sliderData, ...sliderData];
+                combinedSlider.forEach(item => {
+                    // SLIDER WIDTH LENGTH RESTORED TO ORIGINAL TRADITIONAL VIEWPORTS
+                    sliderHtml += `
+                        <div class="min-w-[280px] sm:min-w-[400px] aspect-[16/9] rounded-2xl bg-darkCard border border-white/10 overflow-hidden relative shadow-lg">
+                            <img src="${item.url}" alt="Slider Asset" class="w-full h-full object-cover saturate-150">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                        </div>`;
+                });
+            }
+            sliderTrack.innerHTML = sliderHtml;
+
+            const portfolioGrid = document.getElementById('portfolio-grid');
+            const thumbData = JSON.parse(localStorage.getItem('db_thumbnails')) || [];
+            let thumbHtml = '';
+            
+            thumbData.forEach(item => {
+                const badgeText = item.category.includes('valorant') ? 'Gaming • Valorant' : item.category.toUpperCase();
+                thumbHtml += `
+                    <div class="portfolio-item group bg-darkCard border border-white/5 rounded-2xl overflow-hidden shadow-sm relative" data-category="${item.category}">
+                        <div class="aspect-[16/9] w-full overflow-hidden bg-zinc-900 relative">
+                            <img src="${item.url}" alt="Thumbnail Display" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-md border border-white/10 pointer-events-none">
+                            <span class="text-[9px] uppercase tracking-wider font-bold text-purple-300">${badgeText}</span>
+                        </div>
+                    </div>`;
+            });
+            portfolioGrid.innerHTML = thumbHtml;
+
+            const reviewsGrid = document.getElementById('reviews-grid');
+            const reviewData = JSON.parse(localStorage.getItem('db_reviews')) || [];
+            let reviewHtml = '';
+            
+            reviewData.forEach(item => {
+                let starsHtml = '';
+                for(let i=0; i<5; i++) {
+                    starsHtml += `<i data-lucide="star" class="w-4 h-4 ${i < item.rating ? 'text-amber-400 fill-current' : 'text-gray-600'}"></i>`;
+                }
+                const initials = item.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0,2);
+
+                reviewHtml += `
+                    <div class="p-6 rounded-2xl bg-darkCard border border-white/5 flex flex-col justify-between shadow-sm">
+                        <div class="text-left">
+                            <div class="flex gap-0.5 mb-4">${starsHtml}</div>
+                            <p class="text-gray-300 text-sm md:text-base italic leading-relaxed">"${item.text}"</p>
+                        </div>
+                        <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/5 text-left">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neonPurple/40 to-vibrantMagenta/40 border border-white/10 flex items-center justify-center font-bold text-xs text-white">${initials}</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">${item.name}</h4>
+                                <p class="text-[10px] text-gray-500 font-medium">${item.channel} • ${item.date}</p>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            reviewsGrid.innerHTML = reviewHtml;
+            document.getElementById('review-count-num').innerText = reviewData.length;
+            lucide.createIcons();
+        }
+    </script>
+    
+    <!-- Vector Icon Engine Activation -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
